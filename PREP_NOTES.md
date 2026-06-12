@@ -56,7 +56,12 @@ npm run client         # terminal 2 → expect HTTP 402 → payment → 200 + pl
 - [ ] Plan subnames: `optimizer.fractionpay.eth` + merchant test names
 
 ### Verification (1 hour, high value)
-- [ ] Etherscan → Identity Registry `0x8004A169...a432` → Events → confirm `Registered` topic0 == `0xca52e62c...bc4a` (matches our SQL)
+- [x] ✅ Etherscan → Identity Registry `0x8004A169...a432` → **VERIFIED 2026-06-12**
+  - Contract is verified, named `AgentIdentity`, 16,119 txs
+  - `Registered` topic0 = `0xca52e62c...bc4a` — **MATCHES** (confirmed via `cast sig-event` + live `cast logs`)
+  - `MetadataSet` topic0 = `0x2c149ed5...468b` — **MATCHES** (seen on-chain)
+  - `NewFeedback` topic0 = `0x6a4a6174...febc` — **MATCHES** (live feedback data visible on Reputation Registry, incl. "starred" feedback strings)
+  - **Bonus**: Registration txs emit 4 events total. A richer event `0x3a2c7fff...` carries indexed (agentId, owner) + full ABI-encoded agentURI in data — useful for BigQuery if you want to decode URIs directly
 - [ ] Run BigQuery Query 1 — should show ~45k+ registrations since 2026-01
 - [ ] Read the LI.FI Composer quickstart + Chainlink CRE getting-started end to end
 
